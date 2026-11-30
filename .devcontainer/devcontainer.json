@@ -1,0 +1,32 @@
+{
+    "name": "Ako Memo (Nextcloud 34)",
+    "image": "nextcloud:34-apache",
+    "containerUser": "root",
+    "runArgs": [
+        "-e", "NEXTCLOUD_ADMIN_USER=admin",
+        "-e", "NEXTCLOUD_ADMIN_PASSWORD=dev",
+        "-e", "SQLITE_DATABASE=nextcloud"
+    ],
+    "workspaceFolder": "/var/www/html/custom_apps/akomemo",
+    "forwardPorts": [8080],
+    "portsAttributes": {
+        "8080": {
+            "label": "Nextcloud",
+            "onAutoForward": "notify"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "files.eol": "\n",
+                "editor.tabSize": 4,
+                "editor.insertSpaces": true
+            },
+            "extensions": [
+                "bmewburn.vscode-intelephense-client",
+                "editorconfig.editorconfig"
+            ]
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/setup.sh"
+}

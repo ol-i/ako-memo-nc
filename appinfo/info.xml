@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>akomemo</id>
+    <name>Ako Memo</name>
+    <summary>Ako Memo - Spaced Repetition Flashcards</summary>
+    <description>Ako Memo is a spaced repetition learning app. This app provides the sync server:
+        it manages the relational database and synchronizes clients via the LMW protocol
+        (last-write-wins with tombstones). The project's desktop client already
+        synchronizes with this backend.</description>
+    <version>0.1.4</version>
+    <licence></licence>
+    <author>Ako Memo Team</author>
+    <namespace>Akomemo</namespace>
+    <category>organization</category>
+    <category>tools</category>
+    <dependencies>
+        <nextcloud min-version="34" max-version="34" />
+    </dependencies>
+</info>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ako Memo – UI Mocks (Nextcloud App)</title>
+<style>
+  :root {
+    --bg: #1e1e1e;
+    --bg-panel: #252526;
+    --bg-card: #2d2d30;
+    --bg-input: #3c3c3c;
+    --border: #3e3e42;
+    --text: #d4d4d4;
+    --text-dim: #8a8a8e;
+    --accent: #0082c9;
+    --accent-soft: #004e7a;
+    --ok: #4ec9b0;
+    --warn: #dcdcaa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px;
+  }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .subtitle { color: var(--text-dim); font-size: 13px; margin-bottom: 24px; }
+  .view-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin: 32px 0 8px;
+  }
+  .frame {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-panel);
+  }
+  /* Nextcloud top bar (mock) */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: #0082c9;
+    color: #fff;
+    font-size: 13px;
+  }
+  .topbar .app-name { font-weight: 600; }
+  .topbar .search {
+    flex: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.18);
+    border-radius: 16px;
+    padding: 5px 14px;
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+  }
+  /* App layout */
+  .app { display: flex; min-height: 420px; }
+  .sidebar {
+    width: 220px;
+    border-right: 1px solid var(--border);
+    padding: 12px;
+    background: var(--bg-panel);
+  }
+  .sidebar .section-title {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin: 4px 8px 8px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: default;
+    margin-bottom: 2px;
+  }
+  .nav-item.active { background: var(--bg-card); font-weight: 600; }
+  .nav-item .icon { width: 18px; text-align: center; opacity: 0.8; }
+  .content { flex: 1; padding: 16px 20px; background: var(--bg); }
+  .content-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .content-header h2 { font-size: 16px; font-weight: 600; }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  select, input[type="text"] {
+    background: var(--bg-input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .btn {
+    background: var(--bg-card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: default;
+  }
+  .btn.primary { background: var(--accent-soft); border-color: var(--accent); }
+  /* Card list */
+  .card-list { display: flex; flex-direction: column; gap: 8px; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .card .card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .card .card-meta { font-size: 12px; color: var(--text-dim); display: flex; gap: 12px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: #cfe8f7;
+  }
+  .badge.due { background: #5a3e00; color: var(--warn); }
+  .badge.ok { background: #14432f; color: var(--ok); }
+  /* Stats */
+  .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .chip {
+    padding: 6px 16px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .chip.active { background: var(--accent-soft); border-color: var(--accent); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .kpi {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .kpi .kpi-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .kpi .kpi-sub { font-size: 11px; color: var(--text-dim); margin-bottom: 10px; }
+  .kpi .kpi-value { font-size: 26px; font-weight: 700; }
+  .kpi .kpi-value small { font-size: 13px; color: var(--text-dim); font-weight: 400; }
+  .chart-placeholder {
+    height: 90px;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  /* Training mode */
+  .training-stage {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .flashcard {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 32px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  .flashcard .fc-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  .flashcard .fc-text { font-size: 18px; }
+  .rating-row { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+  .rating-btn {
+    flex: 1;
+    max-width: 130px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    font-size: 13px;
+  }
+  .rating-btn .r-label { font-weight: 600; }
+  .rating-btn .r-interval { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+  .progress { font-size: 12px; color: var(--text-dim); margin-bottom: 12px; }
+  .note {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<h1>Ako Memo – UI-Mocks</h1>
+<p class="subtitle">Static mocks of the planned Nextcloud app views. Design reference: existing prototype. Not functional – layout and information architecture only.</p>
+
+<!-- 1. Memo -->
+<div class="view-label">1 · Memo – Card List</div>
+<div class="frame">
+  <div class="topbar">
+    <span class="app-name">Ako Memo</span>
+    <span class="search">Search for apps, files, tags, messages…</span>
+  </div>
+  <div class="app">
+    <div class="sidebar">
+      <div class="section-title">Platform</div>
+      <div class="nav-item active"><span class="icon">▤</span> Memo</div>
+      <div class="nav-item"><span class="icon">◎</span> Trainings</div>
+      <div class="nav-item"><span class="icon">▦</span> Template</div>
+      <div class="nav-item"><span class="icon">▥</span> Stats</div>
+    </div>
+    <div class="content">
+      <div class="content-header">
+        <h2>Memo</h2>
+        <button class="btn primary">+ New Card</button>
+      </div>
+      <div class="toolbar">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option>Created Date</option>
+          <option>Due Date</option>
+          <option>Title</option>
+        </select>
+        <input type="text" placeholder="Search…" style="flex:1; max-width:280px;">
+      </div>
+      <div class="card-list">
+        <div class="card">
+          <div class="card-title">Photosynthesis – Light Phase</div>
+          <div class="card-meta">
+            <span class="badge">Biology</span>
+            <span class="badge due">due today</span>
+            <span>FSRS · 3rd repetition</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Photosynthesis – Calvin Cycle</div>
+          <div class="card-meta">
+            <span class="badge">Biology</span>
+            <span class="badge ok">due in 2 d</span>
+            <span>FSRS · 5th repetition</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Second Law of Thermodynamics</div>
+          <div class="card-meta">
+            <span class="badge">Physics</span>
+            <span class="badge ok">due in 7 d</span>
+            <span>SM2 · 12th repetition</span>
+          </div>
+        </div>
+      </div>
+      <p class="note">Mock: list is cursor-based paginated (GET /v1/entities?type=knowledge).</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Trainings -->
+<div class="view-label">2 · Trainings – Training Mode</div>
+<div class="frame">
+  <div class="topbar">
+    <span class="app-name">Ako Memo</span>
+    <span class="search">Search for apps, files, tags, messages…</span>
+  </div>
+  <div class="app">
+    <div class="sidebar">
+      <div class="section-title">Platform</div>
+      <div class="nav-item"><span class="icon">▤</span> Memo</div>
+      <div class="nav-item active"><span class="icon">◎</span> Trainings</div>
+      <div class="nav-item"><span class="icon">▦</span> Template</div>
+      <div class="nav-item"><span class="icon">▥</span> Stats</div>
+    </div>
+    <div class="content">
+      <div class="content-header">
+        <h2>Memo – Training</h2>
+        <button class="btn">End Training</button>
+      </div>
+      <div class="training-stage">
+        <div class="progress">Card 3 of 12 · Topic: Biology · Algorithm: FSRS</div>
+        <div class="flashcard">
+          <div class="fc-label">Front Side</div>
+          <div class="fc-text">What is the light phase of photosynthesis?</div>
+        </div>
+        <div class="rating-row">
+          <div class="rating-btn"><div class="r-label">Again</div><div class="r-interval">10 min</div></div>
+          <div class="rating-btn"><div class="r-label">Hard</div><div class="r-interval">1 d</div></div>
+          <div class="rating-btn"><div class="r-label">Good</div><div class="r-interval">3 d</div></div>
+          <div class="rating-btn"><div class="r-label">Easy</div><div class="r-interval">7 d</div></div>
+        </div>
+        <p class="note">Mock: rating runs client-side (FSRS/SM2/Leitner), every rating action is persisted immediately (write-through).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Template -->
+<div class="view-label">3 · Template – Template Management</div>
+<div class="frame">
+  <div class="topbar">
+    <span class="app-name">Ako Memo</span>
+    <span class="search">Search for apps, files, tags, messages…</span>
+  </div>
+  <div class="app">
+    <div class="sidebar">
+      <div class="section-title">Platform</div>
+      <div class="nav-item"><span class="icon">▤</span> Memo</div>
+      <div class="nav-item"><span class="icon">◎</span> Trainings</div>
+      <div class="nav-item active"><span class="icon">▦</span> Template</div>
+      <div class="nav-item"><span class="icon">▥</span> Stats</div>
+    </div>
+    <div class="content">
+      <div class="content-header">
+        <h2>Memo – Template</h2>
+        <button class="btn primary">+ New Template</button>
+      </div>
+      <div class="card-list">
+        <div class="card">
+          <div class="card-title">Question / Answer (Default)</div>
+          <div class="card-meta"><span class="badge">HTML</span><span>Side A: Question · Side B: Answer</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Vocabulary (Language)</div>
+          <div class="card-meta"><span class="badge">HTML</span><span>Side A: Word · Side B: Translation + Example</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Definition</div>
+          <div class="card-meta"><span class="badge">Markdown</span><span>Side A: Term · Side B: Definition</span></div>
+        </div>
+      </div>
+      <p class="note">Mock: templates are HTML/Markdown templates for side A/B of the cards.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Stats -->
+<div class="view-label">4 · Stats – Analytics Dashboard</div>
+<div class="frame">
+  <div class="topbar">
+    <span class="app-name">Ako Memo</span>
+    <span class="search">Search for apps, files, tags, messages…</span>
+  </div>
+  <div class="app">
+    <div class="sidebar">
+      <div class="section-title">Platform</div>
+      <div class="nav-item"><span class="icon">▤</span> Memo</div>
+      <div class="nav-item"><span class="icon">◎</span> Trainings</div>
+      <div class="nav-item"><span class="icon">▦</span> Template</div>
+      <div class="nav-item active"><span class="icon">▥</span> Stats</div>
+    </div>
+    <div class="content">
+      <div class="content-header"><h2>Memo – Statistic</h2></div>
+      <div class="filter-row">
+        <span class="chip">Today</span>
+        <span class="chip">7d</span>
+        <span class="chip active">30d</span>
+        <span class="chip">90d</span>
+      </div>
+      <div class="filter-row">
+        <span class="chip">Topic: All</span>
+        <span class="chip">Tag: All</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-title">Overview</div>
+          <div class="kpi-sub">Summary KPIs</div>
+          <div class="kpi-value">1.284 <small>Reviews</small></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">Daily Reviews</div>
+          <div class="kpi-sub">Counts per day</div>
+          <div class="chart-placeholder">[Chart: Bar Chart]</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">Retention</div>
+          <div class="kpi-sub">Accuracy trend</div>
+          <div class="kpi-value">87,4 <small>%</small></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">Ratings</div>
+          <div class="kpi-sub">Again / Hard / Good / Easy</div>
+          <div class="chart-placeholder">[Chart: Distribution]</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">Sessions</div>
+          <div class="kpi-sub">trainings in period</div>
+          <div class="kpi-value">42 <small>Sessions</small></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">Due</div>
+          <div class="kpi-sub">cards due today</div>
+          <div class="kpi-value">36 <small>cards</small></div>
+        </div>
+      </div>
+      <p class="note">Mock: data source is the synchronized log tables (sm2/fsrs/leitner_logs). Charts are still to be implemented.</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
