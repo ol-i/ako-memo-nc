@@ -9,8 +9,10 @@
         (last-write-wins with tombstones). The project's desktop client already
         synchronizes with this backend.</description>
     <version>0.1.4</version>
-    <licence></licence>
+    <licence>AGPL-3.0-or-later</licence>
     <author>Ako Memo Team</author>
+    <url>https://github.com/ol-i/ako-memo-nc</url>
+    <repository type="git">https://github.com/ol-i/ako-memo-nc.git</repository>
     <namespace>Akomemo</namespace>
     <category>organization</category>
     <category>tools</category>
