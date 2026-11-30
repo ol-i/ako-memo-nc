@@ -30,6 +30,10 @@ exactly this Nextcloud backend. The code in this repository is
 traceable end to end – from the table structure through the sync
 services to the API.
 
+Compiled binaries of the desktop client (Linux x86_64) are
+available on request – open an issue in this repository if you
+would like to test the sync.
+
 ## Contents
 
 - [`lib/`](./lib) – PHP source code of the Nextcloud app
