@@ -82,4 +82,4 @@ suite on first start. No local PHP installation required.
 
 ## License
 
-to be decided (open source)
+AGPL-3.0
